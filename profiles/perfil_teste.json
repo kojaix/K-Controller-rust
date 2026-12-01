@@ -1,0 +1,18 @@
+{
+    "id": "perfil_teste",
+    "name": "Perfil de Teste 2",
+    "description": "Teste de importação",
+    "buttons": {
+        "A": "B",
+        "B": "A"
+    },
+    "player_mappings": {
+        "Joystick 1": {
+            "A": "B",
+            "B": "A"
+        },
+        "Joystick 2": {
+            "A": "Y"
+        }
+    }
+}

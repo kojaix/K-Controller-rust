@@ -1,0 +1,16 @@
+{
+    "id": "teste_sdl",
+    "name": "teste sdl",
+    "description": "fazer teste",
+    "device_profile": "sdl_universal",
+    "buttons": {
+        "A": "A",
+        "B": "B",
+        "X": "X",
+        "Y": "Y"
+    },
+    "player_mappings": {
+        "Joystick 1": {},
+        "Joystick 2": {}
+    }
+}
