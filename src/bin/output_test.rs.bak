@@ -1,0 +1,42 @@
+#[path = "../core/mod.rs"]
+mod core;
+
+#[path = "../output/mod.rs"]
+mod output;
+
+use core::canonical::Button;
+use output::linux::LinuxOutput;
+use output::{Identity, VirtualOutput};
+use std::io;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut device = LinuxOutput::new(Identity::Xbox)?;
+
+    println!("Controle virtual criado: K-Controller Xbox 360");
+    println!("Abra o evtest em outro terminal e selecione esse dispositivo.");
+    println!("Quando estiver pronto, pressione ENTER aqui.");
+
+    let mut input = String::new();
+    io::stdin().read_line(&mut input)?;
+
+    println!("Acionando L2 e R2...");
+
+    device.press(Button::L2, true);
+    device.press(Button::R2, true);
+    device.flush()?;
+
+    std::thread::sleep(std::time::Duration::from_secs(3));
+
+    println!("Soltando L2 e R2...");
+
+    device.press(Button::L2, false);
+    device.press(Button::R2, false);
+    device.flush()?;
+
+    println!("Teste concluído. Pressione ENTER para fechar o controle virtual.");
+
+    input.clear();
+    io::stdin().read_line(&mut input)?;
+
+    Ok(())
+}
