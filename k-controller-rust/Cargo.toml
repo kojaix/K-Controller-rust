@@ -1,7 +1,12 @@
 [package]
-name = "k-controller"
+name = "k-controller-rust"
 version = "0.1.0"
-edition = "2021"
+edition = "2018"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[features]
+gui = ["egui", "eframe"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -12,11 +17,8 @@ env_logger = "0.11"
 regex = "1"
 clap = { version = "4", features = ["derive"] }
 
-[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
-sdl2 = "0.37"
+egui = { version = "0.23", optional = true }  # Certifique-se de usar a versão mais recente do egui
+eframe = { version = "0.27", optional = true }  # Certifique-se de usar a versão mais recente do eframe
 
-[target.'cfg(target_os = "linux")'.dependencies]
-evdev = "0.13"
-
-[dev-dependencies]
-tempfile = "3"
+sdl2 = "0.34"  # Certifique-se de usar a versão mais recente do sdl2
+evdev = "0.13"  # Ajustado para uma versão mais estável
